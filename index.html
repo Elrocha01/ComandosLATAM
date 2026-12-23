@@ -31,7 +31,29 @@ details{background:var(--card);border-radius:12px;padding:14px 18px;margin:10px 
 summary{font-weight:700;cursor:pointer}
 #audioBtn{position:fixed;right:16px;bottom:16px;z-index:99;background:var(--acc);color:#111;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer}
 .center{text-align:center}.hl{color:#fff;font-weight:700}
+
+/* --- otimização --- */
+html{scroll-behavior:smooth}body{overflow-x:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+img{max-width:100%;height:auto;background:#16233c}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn{box-shadow:0 10px 26px rgba(34,197,94,.35);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px)}
+.card{box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.plan.hot{box-shadow:0 0 0 2px var(--acc),0 18px 44px rgba(0,0,0,.4)}
+.carousel{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:6px}
+.carousel .maps{display:flex;gap:14px;margin:18px 0 6px}
+.carousel figure{flex:0 0 min(72vw,300px);scroll-snap-align:start}
+.car-nav{display:flex;gap:10px;justify-content:center;margin:6px 0 14px}
+.car-nav button{width:48px;height:48px;border-radius:50%;border:1px solid #24365a;background:var(--card);color:var(--txt);font-size:26px;cursor:pointer}
+details summary{min-height:44px;display:flex;align-items:center}
+.seal{width:132px;height:132px;margin:44px auto 6px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#ffe082,#ffb300 55%,#b97e00);color:#241a00;border:4px dashed rgba(36,26,0,.55);box-shadow:0 14px 34px rgba(0,0,0,.45);text-align:center}
+.seal span{font-size:46px;font-weight:900;line-height:1}.seal small{font-weight:800;font-size:12px;letter-spacing:.06em}
+#audioBtn{min-height:52px;max-width:calc(100vw - 32px)}
+@media (max-width:560px){.wrap{padding:18px 14px 96px}.btn{display:block;width:100%}.price{font-size:38px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
 </style>
+<link rel="preload" as="image" href="imagens/mockup-basico-es.webp" fetchpriority="high">
+<link rel="preconnect" href="https://pay.hotmart.com">
 </head>
 <body>
 <div class="topbar">Reconoce los componentes. Entiende la secuencia. Desarrolla tu razonamiento de diagnóstico.</div>
@@ -40,7 +62,7 @@ summary{font-weight:700;cursor:pointer}
 <span class="tag">👇 COMANDOS DESBLOQUEADOS 👇</span>
 <h1>Aprende de una vez por todas con +120 mapas visuales de comandos eléctricos para entender diagramas y razonar sobre fallas.</h1>
 <p><strong class="hl">Comando Desbloqueado</strong> conecta componentes, funciones y secuencias en explicaciones visuales para que estudies con más claridad. Del contacto NA y NC a la retención, el enclavamiento y el arranque de motores.</p>
-<img class="heroimg" src="imagens/mockup-basico-es.jpg" alt="120 mapas visuales de comandos eléctricos">
+<img class="heroimg" src="imagens/mockup-basico-es.webp" alt="120 mapas visuales de comandos eléctricos" width="1200" height="1200" decoding="async" fetchpriority="high">
 <p>Colección digital • Accede desde el celular, la tablet o la computadora</p>
 <p>Reconoces el contactor, el pulsador y el relé. Pero, cuando todo aparece junto en el diagrama, ¿todavía te cuesta entender qué tiene que suceder?</p>
 <a class="btn" href="#planes">QUIERO VER LOS PLANES</a>
@@ -49,18 +71,19 @@ summary{font-weight:700;cursor:pointer}
 
 <h2>Mira cómo los mapas explican las dudas que aparecen en los comandos eléctricos.</h2>
 <p>Explora los ejemplos: componentes por dentro, comparaciones, secuencias de funcionamiento y situaciones de falla explicadas visualmente.</p>
-<div class="maps">
-<figure><img src="imagens/mapa-008-es.jpg" alt="El contactor por dentro"><figcaption>008/120 • El contactor por dentro</figcaption></figure>
-<figure><img src="imagens/mapa-017-es.jpg" alt="NA y NC"><figcaption>017/120 • NA y NC: el estado de reposo</figcaption></figure>
-<figure><img src="imagens/mapa-029-es.jpg" alt="Relé térmico"><figcaption>029/120 • El relé térmico no es un disyuntor</figcaption></figure>
-<figure><img src="imagens/mapa-036-es.jpg" alt="Referencia cruzada"><figcaption>036/120 • Referencia cruzada: encuentra el mismo K1</figcaption></figure>
-<figure><img src="imagens/mapa-042-es.jpg" alt="Mando y potencia"><figcaption>042/120 • Mando y potencia: ¿quién hace qué?</figcaption></figure>
-<figure><img src="imagens/mapa-054-es.jpg" alt="Motor no gira"><figcaption>054/120 • El contactor actúa, pero el motor no gira</figcaption></figure>
-<figure><img src="imagens/mapa-063-es.jpg" alt="Enclavamiento"><figcaption>063/120 • Enclavamiento: mandos que no pueden coexistir</figcaption></figure>
-<figure><img src="imagens/mapa-078-es.jpg" alt="Secuencia detenida"><figcaption>078/120 • La secuencia se detuvo en el medio: ¿y ahora?</figcaption></figure>
-<figure><img src="imagens/mapa-091-es.jpg" alt="Temporizador"><figcaption>091/120 • Temporizador: ¿cuándo empieza la cuenta?</figcaption></figure>
-<figure><img src="imagens/mapa-112-es.jpg" alt="Arranque directo"><figcaption>112/120 • Arranque directo: entiende la secuencia</figcaption></figure>
-</div>
+<div class="carousel" id="mapCarousel" aria-label="Ejemplos de mapas" tabindex="0"><div class="maps">
+<figure><img src="imagens/mapa-008-es.webp" alt="El contactor por dentro" width="640" height="1140" decoding="async" loading="lazy"><figcaption>008/120 • El contactor por dentro</figcaption></figure>
+<figure><img src="imagens/mapa-017-es.webp" alt="NA y NC" width="640" height="1140" decoding="async" loading="lazy"><figcaption>017/120 • NA y NC: el estado de reposo</figcaption></figure>
+<figure><img src="imagens/mapa-029-es.webp" alt="Relé térmico" width="640" height="1140" decoding="async" loading="lazy"><figcaption>029/120 • El relé térmico no es un disyuntor</figcaption></figure>
+<figure><img src="imagens/mapa-036-es.webp" alt="Referencia cruzada" width="640" height="1140" decoding="async" loading="lazy"><figcaption>036/120 • Referencia cruzada: encuentra el mismo K1</figcaption></figure>
+<figure><img src="imagens/mapa-042-es.webp" alt="Mando y potencia" width="640" height="1143" decoding="async" loading="lazy"><figcaption>042/120 • Mando y potencia: ¿quién hace qué?</figcaption></figure>
+<figure><img src="imagens/mapa-054-es.webp" alt="Motor no gira" width="640" height="1143" decoding="async" loading="lazy"><figcaption>054/120 • El contactor actúa, pero el motor no gira</figcaption></figure>
+<figure><img src="imagens/mapa-063-es.webp" alt="Enclavamiento" width="640" height="1143" decoding="async" loading="lazy"><figcaption>063/120 • Enclavamiento: mandos que no pueden coexistir</figcaption></figure>
+<figure><img src="imagens/mapa-078-es.webp" alt="Secuencia detenida" width="640" height="1143" decoding="async" loading="lazy"><figcaption>078/120 • La secuencia se detuvo en el medio: ¿y ahora?</figcaption></figure>
+<figure><img src="imagens/mapa-091-es.webp" alt="Temporizador" width="640" height="1143" decoding="async" loading="lazy"><figcaption>091/120 • Temporizador: ¿cuándo empieza la cuenta?</figcaption></figure>
+<figure><img src="imagens/mapa-112-es.webp" alt="Arranque directo" width="640" height="1143" decoding="async" loading="lazy"><figcaption>112/120 • Arranque directo: entiende la secuencia</figcaption></figure>
+</div></div>
+<div class="car-nav"><button type="button" id="carPrev" aria-label="Mapa anterior">‹</button><button type="button" id="carNext" aria-label="Mapa siguiente">›</button></div>
 <p class="hl">Entiende la función. Sigue la secuencia. Diferencia el síntoma de la hipótesis.</p>
 
 <h2>Miras el diagrama… pero ¿todavía no logras seguir el comando?</h2>
@@ -85,7 +108,7 @@ summary{font-weight:700;cursor:pointer}
 </div>
 
 <h2>Una duda concreta. Una explicación que conecta las partes.</h2>
-<img class="heroimg" src="imagens/selo-es.jpg" alt="Mapa: soltaste el botón, ¿se detuvo el motor?">
+<img class="heroimg" src="imagens/selo-es.webp" alt="Mapa: soltaste el botón, ¿se detuvo el motor?" width="1000" height="1789" decoding="async" loading="lazy">
 <h3>"¿Por qué el motor solo funciona mientras el botón está presionado?"</h3>
 <p>En el mapa sobre la retención, sigues el síntoma, la secuencia que debería suceder, la función del contacto auxiliar y las posibles razones por las que el comando no se mantiene.</p>
 <p class="hl">El síntoma es el punto de partida del análisis. La causa hay que confirmarla.</p>
@@ -100,29 +123,28 @@ summary{font-weight:700;cursor:pointer}
 
 <h2>En el plan completo, recibes cuatro materiales más para profundizar el estudio.</h2>
 <div class="grid">
-<div class="card"><img src="imagens/bonus-1-es.jpg" alt="Bono 1"><h3>BONO 01 — Checklist de Análisis del Comando</h3><p>Organiza la lectura del circuito: síntoma, funcionamiento esperado, componentes, permisivos e hipótesis.</p></div>
-<div class="card"><img src="imagens/bonus-2-es.jpg" alt="Bono 2"><h3>BONO 02 — Guía Visual de Símbolos y Componentes</h3><p>Relaciona la pieza con su representación, terminales y función en el comando.</p></div>
-<div class="card"><img src="imagens/bonus-3-es.jpg" alt="Bono 3"><h3>BONO 03 — Atlas de Síntomas e Hipótesis</h3><p>Motor que no arranca, comando que no se mantiene, secuencia interrumpida, con posibles causas.</p></div>
-<div class="card"><img src="imagens/bonus-4-es.jpg" alt="Bono 4"><h3>BONO 04 — Cuaderno de Casos Comentados</h3><p>Ejercita tu razonamiento con situaciones y respuestas explicadas.</p></div>
+<div class="card"><img src="imagens/bonus-1-es.webp" alt="Bono 1" width="800" height="800" decoding="async" loading="lazy"><h3>BONO 01 — Checklist de Análisis del Comando</h3><p>Organiza la lectura del circuito: síntoma, funcionamiento esperado, componentes, permisivos e hipótesis.</p></div>
+<div class="card"><img src="imagens/bonus-2-es.webp" alt="Bono 2" width="800" height="800" decoding="async" loading="lazy"><h3>BONO 02 — Guía Visual de Símbolos y Componentes</h3><p>Relaciona la pieza con su representación, terminales y función en el comando.</p></div>
+<div class="card"><img src="imagens/bonus-3-es.webp" alt="Bono 3" width="800" height="800" decoding="async" loading="lazy"><h3>BONO 03 — Atlas de Síntomas e Hipótesis</h3><p>Motor que no arranca, comando que no se mantiene, secuencia interrumpida, con posibles causas.</p></div>
+<div class="card"><img src="imagens/bonus-4-es.webp" alt="Bono 4" width="800" height="800" decoding="async" loading="lazy"><h3>BONO 04 — Cuaderno de Casos Comentados</h3><p>Ejercita tu razonamiento con situaciones y respuestas explicadas.</p></div>
 </div>
 
 <h2 id="planes">Elige cómo quieres estudiar.</h2>
 <p>Empieza por los 120 mapas o reúne la colección y los cuatro bonos.</p>
 <div class="grid">
 <div class="card plan"><span class="tag">LOS 120 MAPAS</span><h3>PLAN BÁSICO</h3>
-<img src="imagens/mockup-basico-es.jpg" alt="Plan básico">
+<img src="imagens/mockup-basico-es.webp" alt="Plan básico" width="1200" height="1200" decoding="async" loading="lazy">
 <p>Pago único de</p><div class="price">US$9,90</div><p>Sin mensualidad.</p>
 <ul><li>120 mapas visuales de comandos eléctricos</li><li>Contenido organizado para estudio y consulta</li><li>Acceso desde el celular, la tablet o la computadora</li><li>Garantía de 15 días</li></ul>
-<!-- CHECKOUT BÁSICO: sustituir href por el enlace Hotmart del producto 9385780 (oferta US$9,90, checkoutMode=10) -->
 <a class="btn" href="https://pay.hotmart.com/X109138608K?off=cqckiq6s&checkoutMode=10">QUIERO EL PLAN BÁSICO</a></div>
 <div class="card plan hot"><span class="tag">MAPAS + CUATRO BONOS</span><h3>PLAN COMPLETO</h3>
 <p>Pago único de</p><div class="price">US$19,90</div><p>Sin mensualidad. Por US$10,00 más, llévate los cuatro bonos.</p>
 <ul><li>120 mapas visuales de comandos eléctricos</li><li>Contenido organizado para estudio y consulta</li><li>Acceso desde el celular, la tablet o la computadora</li><li>Checklist de Análisis del Comando</li><li>Guía Visual de Símbolos y Componentes</li><li>Atlas de Síntomas e Hipótesis</li><li>Cuaderno de Casos Comentados</li><li>Garantía de 15 días</li></ul>
-<!-- CHECKOUT COMPLETO: sustituir href por el enlace Hotmart del producto 9385780 (oferta US$19,90, checkoutMode=10) -->
 <a class="btn" href="https://pay.hotmart.com/X109138608K?off=lo7grb10&checkoutMode=10">QUIERO EL PLAN COMPLETO</a></div>
 </div>
 <p>Los datos de acceso se envían al correo registrado después de la aprobación del pago.</p>
 
+<div class="seal" role="img" aria-label="Garantía de 15 días"><span>15</span><small>DÍAS DE<br>GARANTÍA</small></div>
 <h2>Abre los mapas y evalúalos con calma: tienes 15 días.</h2>
 <p>Conoce las explicaciones, mira la organización y evalúa cómo encaja el material en tus estudios.</p>
 <p class="hl">Si no cumple tus expectativas, solicita el reembolso total por la plataforma de pago dentro de los 15 días de la compra.</p>
@@ -162,6 +184,13 @@ summary{font-weight:700;cursor:pointer}
   function kick(){if(!started&&!pausedByUser){play();}}
   ["pointerdown","touchstart","click","keydown","scroll"].forEach(function(ev){window.addEventListener(ev,kick,{passive:true});});
 })();
+</script>
+
+<script>
+(function(){var c=document.getElementById("mapCarousel");if(!c)return;
+function step(d){c.scrollBy({left:d*Math.min(c.clientWidth*.8,320),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
+document.getElementById("carPrev").addEventListener("click",function(){step(-1);});
+document.getElementById("carNext").addEventListener("click",function(){step(1);});})();
 </script>
 </body>
 </html>
