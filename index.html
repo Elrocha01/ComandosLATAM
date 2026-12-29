@@ -63,7 +63,7 @@ details summary{min-height:44px;display:flex;align-items:center}
     })(window, document, "clarity", "script", "100cv5lwwa1");
 </script>
 </head>
-<body>
+<body><style>#audio-fondo-btn,#audioBtn{display:inline-flex!important;align-items:center;gap:10px}.audio-ico{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;background:rgba(127,127,127,.18);display:inline-flex;align-items:center;justify-content:center}.audio-ico svg{width:15px;height:15px;fill:currentColor;display:block}</style><script>window.__ICO={play:'<span class="audio-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>',pause:'<span class="audio-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span>',replay:'<span class="audio-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L6.5 5.5 12 10V6.5c3 0 5.5 2.5 5.5 5.5S15 17.5 12 17.5 6.5 15 6.5 12H4.5c0 4.1 3.4 7.5 7.5 7.5s7.5-3.4 7.5-7.5S16.1 4.5 12 4.5z" transform="translate(0 .5)"/></svg></span>'};</script>
 <div class="topbar">Reconoce los componentes. Entiende la secuencia. Desarrolla tu razonamiento de diagnóstico.</div>
 <div class="wrap">
 <section class="center">
@@ -173,18 +173,18 @@ details summary{min-height:44px;display:flex;align-items:center}
 </section>
 </div>
 
-<button id="audioBtn" type="button">▶ Escuchar presentación</button>
+<button id="audioBtn" type="button"><span class="audio-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span>Escuchar presentación</span></button>
 <script>
 (function(){
   var takes=["audio/comandos-1-gancho.mp3","audio/comandos-2-mecanismo.mp3","audio/comandos-3-completo.mp3","audio/comandos-4-cta.mp3"];
   var btn=document.getElementById("audioBtn"),audio=new Audio(),i=0,started=false,pausedByUser=false;
   function preloadNext(){if(i+1<takes.length){var a=new Audio();a.preload="auto";a.src=takes[i+1];}}
-  function play(){audio.src=takes[i];audio.play().then(function(){started=true;btn.textContent="⏸ Pausar presentación";preloadNext();}).catch(function(){});}
-  audio.addEventListener("ended",function(){i++;if(i<takes.length){play();}else{i=0;started=false;btn.textContent="↻ Escuchar de nuevo";}});
+  function play(){audio.src=takes[i];audio.play().then(function(){started=true;btn.innerHTML=window.__ICO.pause+'<span>Pausar presentación</span>';preloadNext();}).catch(function(){});}
+  audio.addEventListener("ended",function(){i++;if(i<takes.length){play();}else{i=0;started=false;btn.innerHTML=window.__ICO.replay+'<span>Escuchar de nuevo</span>';}});
   btn.addEventListener("click",function(e){e.stopPropagation();
     if(!started){pausedByUser=false;play();}
-    else if(audio.paused){pausedByUser=false;audio.play();btn.textContent="⏸ Pausar presentación";}
-    else{pausedByUser=true;audio.pause();btn.textContent="▶ Seguir escuchando";}});
+    else if(audio.paused){pausedByUser=false;audio.play();btn.innerHTML=window.__ICO.pause+'<span>Pausar presentación</span>';}
+    else{pausedByUser=true;audio.pause();btn.innerHTML=window.__ICO.play+'<span>Seguir escuchando</span>';}});
   function kick(){if(!started&&!pausedByUser){play();}}
   ["pointerdown","touchstart","click","keydown","scroll"].forEach(function(ev){window.addEventListener(ev,kick,{passive:true});});
 })();
